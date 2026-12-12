@@ -1,0 +1,6 @@
+{
+  "name": "hirekoto-motion-lab",
+  "private": true,
+  "description": "build: python3 build.py（esbuildで古いブラウザ向けに変換）",
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MOTION LAB">
+<meta name="theme-color" content="#070b18">
+<title>HIREKOTO MOTION LAB</title>
+<link rel="apple-touch-icon" href="dragon_s.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top" id="top"></header>
+<main id="main"></main>
+<div id="modal"></div>
+<script>window.HK_IMG={dragon:'dragon_s.png',bone:'bone_s.png'};</script>
+<script src="tests.js"></script>
+<script src="pose.js"></script>
+<script src="gait.js"></script>
+<script src="app.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+</body>
+</html>

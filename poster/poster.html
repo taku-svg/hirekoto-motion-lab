@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIREKOTO MOTION LAB 掲示用ポスター</title>
+<style>
+@page { size: A4 portrait; margin: 0; }
+:root{
+  --bg:#070b18; --panel:#0e1530; --line:rgba(120,150,255,.25); --text:#eef2ff; --muted:#9aa6d6;
+  --cyan:#00c8ff; --magenta:#ff4fa3; --violet:#a98bff; --green:#6fd38a; --yellow:#ffd166;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Source Han Sans JP",Meiryo,"Yu Gothic",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,"Roboto Mono","Noto Sans Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#2a2f45;font-family:var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* 編集パネル（印刷されない） */
+.ctrl{max-width:210mm;margin:16px auto;padding:14px 16px;border-radius:14px;background:#fff;color:#111;display:grid;gap:10px;font-size:14px}
+.ctrl b{font-size:15px}
+.ctrl .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctrl input[type=url]{flex:1;min-width:240px;font-size:16px;padding:10px 12px;border:1px solid #bbb;border-radius:10px}
+.ctrl button{font-size:15px;padding:10px 16px;border-radius:10px;border:1px solid #888;background:#f3f3f7;cursor:pointer}
+.ctrl button.pri{background:#0a7bd6;color:#fff;border-color:#0a7bd6}
+.ctrl .msg{font-size:13px}
+.ctrl .msg.warn{color:#b35c00} .ctrl .msg.bad{color:#c0002a} .ctrl .msg.ok{color:#137a2f}
+/* ポスター本体 A4 */
+.sheet{width:210mm;height:297mm;margin:0 auto 24px;position:relative;overflow:hidden;background:var(--bg);color:var(--text);
+  background-image:radial-gradient(circle at 15% 8%,rgba(0,200,255,.18),transparent 45%),radial-gradient(circle at 90% 92%,rgba(255,79,163,.18),transparent 45%),
+  linear-gradient(rgba(120,150,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.06) 1px,transparent 1px);
+  background-size:auto,auto,10mm 10mm,10mm 10mm;padding:14mm 14mm 12mm}
+.top{display:flex;justify-content:space-between;align-items:center;font:700 10pt var(--mono);letter-spacing:.25em;color:var(--cyan)}
+.top .org{color:var(--muted);letter-spacing:.12em;font-family:var(--sans)}
+h1{margin:4mm 0 0;font:900 30pt/1.05 var(--sans);letter-spacing:.02em}
+h1 .a{color:var(--cyan);text-shadow:0 0 18px rgba(0,200,255,.6)} h1 .b{color:var(--magenta);text-shadow:0 0 18px rgba(255,79,163,.6)}
+.sub{margin-top:2mm;font-size:12pt;color:var(--muted);font-weight:700}
+.hero{display:grid;grid-template-columns:44mm 1fr 34mm;gap:6mm;align-items:end;margin-top:5mm}
+.hero img.dragon{width:38mm;filter:drop-shadow(0 0 10px rgba(0,200,255,.55))}
+.hero img.bone{width:25mm;justify-self:end;filter:drop-shadow(0 0 10px rgba(255,79,163,.55))}
+.qrwrap{justify-self:center;text-align:center}
+.qr{width:76mm;height:76mm;padding:5mm;border-radius:6mm;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1.2mm var(--cyan),0 0 10mm rgba(0,200,255,.55)}
+.qr svg{width:100%;height:100%;display:block}
+.qr.empty{background:transparent;box-shadow:none;border:1.2mm dashed var(--line);color:var(--muted);font-size:12pt;line-height:1.6;padding:8mm}
+.scan{margin-top:3mm;font:900 16pt var(--sans);letter-spacing:.06em}
+.scan small{display:block;font:600 9pt var(--mono);color:var(--muted);letter-spacing:0;margin-top:1.5mm;word-break:break-all}
+.bubble{border:0.5mm solid var(--cyan);border-radius:4mm;padding:3mm 4mm;background:rgba(14,21,48,.9);font-size:10pt;line-height:1.55}
+.bubble small{display:block;font:800 7.5pt var(--mono);letter-spacing:.2em;color:var(--cyan);margin-bottom:1mm}
+.bubble.mg{border-color:var(--magenta)} .bubble.mg small{color:var(--magenta)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:5mm}
+.step{border:0.4mm solid var(--line);border-radius:4mm;padding:3mm 4mm;background:rgba(14,21,48,.85)}
+.step .n{font:900 20pt var(--mono);color:var(--cyan);line-height:1}
+.step h3{margin:2mm 0 1.5mm;font-size:12.5pt}
+.step p{margin:0;font-size:9.5pt;line-height:1.55;color:#d6ddff}
+.tests{margin-top:4mm;border:0.4mm solid var(--line);border-radius:4mm;padding:4mm;background:rgba(14,21,48,.85)}
+.tests h2{margin:0 0 3mm;font:800 8.5pt var(--mono);letter-spacing:.25em;color:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:2mm}
+.chip{border:0.35mm solid;border-radius:99px;padding:1.2mm 3mm;font-size:9.5pt;font-weight:700}
+.chip.c{border-color:var(--cyan)} .chip.m{border-color:var(--magenta)} .chip.g{border-color:var(--green)} .chip.y{border-color:var(--yellow)} .chip.v{border-color:var(--violet)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm;margin-top:4mm}
+.rule{border-left:1.2mm solid var(--magenta);padding:.5mm 0 .5mm 3mm;font-size:9pt;line-height:1.5}
+.rule b{display:block;font-size:11pt;margin-bottom:.5mm}
+.rule.c{border-color:var(--cyan)}
+.foot{position:absolute;left:14mm;right:14mm;bottom:9mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--muted)}
+.foot .admin{border-bottom:0.3mm solid var(--muted);min-width:60mm;display:inline-block}
+/* 白背景（インク節約） */
+.light .sheet{background:#fff;color:#111;background-image:none}
+.light .sub,.light .scan small,.light .foot{color:#555}
+.light .step,.light .tests,.light .bubble{background:#fff}
+.light .step p{color:#333}
+.light .step,.light .tests{border-color:#c9cfe6}
+.light h1 .a,.light h1 .b{text-shadow:none}
+.light .h1main{color:#111}
+@media print{ html,body{background:none} .ctrl{display:none} .sheet{margin:0} }
+@media screen and (max-width:800px){ .sheet{transform-origin:top left} }
+</style>
+</head>
+<body>
+<div class="ctrl" id="ctrl">
+  <b>① アプリのURLを入力してください（https:// で始まるURL）</b>
+  <div class="row">
+    <input type="url" id="url" placeholder="https://（院内サーバーなどに置いたアプリのURL）" inputmode="url" autocomplete="off">
+    <button class="pri" id="apply">QRコードを作る</button>
+  </div>
+  <div class="msg" id="msg">URLを入れるとQRコードが作られます。QRコードはこのページの中で作るので、URLが外部に送られることはありません。</div>
+  <div class="row">
+    <label><input type="checkbox" id="light"> 白背景で印刷する（インク節約）</label>
+    <label>管理者・問い合わせ先: <input type="text" id="admin" style="font-size:15px;padding:6px 8px;border:1px solid #bbb;border-radius:8px" placeholder="例: リハ科 ○○（内線 1234）"></label>
+  </div>
+  <div class="row"><b>② 印刷</b><button id="print">印刷する（A4・縦・余白なし）</button><span class="msg">印刷の設定で「背景のグラフィック」をオンにしてください。</span></div>
+</div>
+
+<div class="sheet">
+  <div class="top"><span>REHAB MOTION ANALYSIS</span><span class="org">愛友会 リハビリテーション科</span></div>
+  <h1><span class="h1main">HIREKOTO</span><br><span class="a">MOTION</span> <span class="b">LAB</span></h1>
+  <div class="sub">評価テスト・動作解析アプリ　—　QRコードを読み取ると起動します</div>
+
+  <div class="hero">
+    <div>
+      <div class="bubble" style="margin-bottom:3mm"><small>HIREMARU</small>端末のカメラでQRを読んでね！</div>
+      <img class="dragon" src="IMG_DRAGON" alt="ひれまる">
+    </div>
+    <div class="qrwrap">
+      <div class="qr empty" id="qr">上の欄にアプリのURLを入力すると、ここにQRコードが出ます</div>
+      <div class="scan">読み取って起動<small id="urltext"></small></div>
+    </div>
+    <div style="text-align:right">
+      <div class="bubble mg" style="margin-bottom:3mm;text-align:left"><small>KOTONE</small>ホーム画面に追加すると次から1タップ！</div>
+      <img class="bone" src="IMG_BONE" alt="ことね">
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>QRを読み取る</h3><p>iPadやスマホのカメラをQRコードに向け、出てきたリンクをタップします。</p></div>
+    <div class="step"><div class="n">02</div><h3>ホーム画面に追加</h3><p><b>iPad</b>: 共有ボタン →「ホーム画面に追加」<br><b>Android</b>: Chromeの︙ →「ホーム画面に追加」</p></div>
+    <div class="step"><div class="n">03</div><h3>カメラを許可</h3><p>角度計測・歩行分析で確認が出たら「許可」。出ない時は「📹 カメラアプリで撮影」を使います。</p></div>
+  </div>
+
+  <div class="tests">
+    <h2>ASSESSMENT MENU</h2>
+    <div class="chips">
+      <span class="chip c">CS-30</span><span class="chip c">5回立ち座り</span><span class="chip m">TUG（最大速度）</span><span class="chip g">5m歩行</span><span class="chip g">10m歩行</span><span class="chip y">6分間歩行</span>
+      <span class="chip m">片脚立位（60秒）</span><span class="chip m">FBS</span><span class="chip c">肩関節挙上（カメラ）</span><span class="chip g">歩行分析（動画）</span><span class="chip v">HDS-R</span><span class="chip v">MMSE-J</span>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><b>氏名は入力しない</b>患者は匿名IDで登録します。IDと患者の対応表はアプリに入れません。</div>
+    <div class="rule c"><b>データは端末の中だけ</b>記録と動画はその端末にだけ保存され、外部には送られません。端末ごとに別の記録になります。</div>
+    <div class="rule c"><b>ブラウザのデータを消さない</b>「履歴とWebサイトデータを消去」をすると記録も消えます。必要な記録は履歴画面のCSVで保存します。</div>
+    <div class="rule"><b>医療機器ではありません</b>結果は評価の補助です。臨床所見と合わせて判断し、診断には使いません。</div>
+  </div>
+
+  <div class="foot"><span>HIREKOTO MOTION LAB ・ リハ科内専用（非商用）</span><span>管理者・問い合わせ: <span class="admin" id="admintext"></span></span></div>
+</div>
+
+<script>
+QRCODE_LIB
+</script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'hk_poster';
+  var st = {};
+  try { st = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var q = new URLSearchParams(location.search);
+  if (q.get('url')) st.url = q.get('url');
+  // アプリと同じ場所（https）に置かれている時は、アプリのURLを最初から入れておく
+  if (!st.url && location.protocol === 'https:') st.url = location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function msg(t, cls) { $('msg').textContent = t; $('msg').className = 'msg ' + (cls || ''); }
+  function draw() {
+    var u = (st.url || '').trim(), box = $('qr');
+    $('url').value = u; $('light').checked = !!st.light; $('admin').value = st.admin || '';
+    document.body.classList.toggle('light', !!st.light);
+    $('admintext').textContent = st.admin || '';
+    if (!u) { box.className = 'qr empty'; box.textContent = '上の欄にアプリのURLを入力すると、ここにQRコードが出ます'; $('urltext').textContent = ''; return; }
+    var ok = /^https?:\/\/[^\s]+$/i.test(u);
+    if (!ok) { msg('URLの形が正しくありません。https:// から始まるURLを入れてください。', 'bad'); return; }
+    var qr = qrcode(0, 'M'); qr.addData(u); qr.make();
+    box.className = 'qr'; box.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    $('urltext').textContent = u;
+    if (/^http:\/\//i.test(u) && !/^http:\/\/(localhost|127\.0\.0\.1)/i.test(u)) msg('QRコードを作りました。ただし http:// のURLでは、角度計測・歩行分析のライブカメラが使えません（「カメラアプリで撮影」は使えます）。できれば https:// のURLにしてください。', 'warn');
+    else msg('QRコードを作りました。印刷する前に、手元のスマホで読み取ってアプリが開くか確認してください。', 'ok');
+  }
+  $('apply').onclick = function () { st.url = $('url').value.trim(); save(); draw(); };
+  $('url').onkeydown = function (e) { if (e.key === 'Enter') $('apply').onclick(); };
+  $('light').onchange = function () { st.light = this.checked; save(); draw(); };
+  $('admin').oninput = function () { st.admin = this.value; save(); $('admintext').textContent = st.admin; };
+  $('print').onclick = function () { window.print(); };
+  draw();
+})();
+</script>
+</body>
+</html>
